@@ -24,6 +24,8 @@ router.get("/getDatacertificate", async (req, res) => {
                 RegistrationNo: item.registrationNo,
                 StudentName: item.studentName,
                 FatherName: item.fatherName,
+                MotherName: item.motherName,
+                DOB: item.dob,
                 Course: item.course
             }))
         );
@@ -64,6 +66,8 @@ router.post("/addDatacertificate", async (req, res) => {
             registrationNo,
             studentName,
             fatherName,
+            motherName,
+            dob,
             course,
             duration,
             trainingCenter,
@@ -80,6 +84,8 @@ router.post("/addDatacertificate", async (req, res) => {
             !registrationNo ||
             !studentName ||
             !fatherName ||
+            !motherName ||
+            !dob ||
             !course ||
             !issueDate
         ) {
@@ -107,6 +113,8 @@ router.post("/addDatacertificate", async (req, res) => {
             registrationNo,
             studentName,
             fatherName,
+            motherName,
+            dob,
             course,
             duration,
             trainingCenter,
@@ -186,6 +194,8 @@ router.put("/updateDatacertificate/:id", async (req, res) => {
             registrationNo,
             studentName,
             fatherName,
+            motherName,
+            dob,
             course,
             duration,
             trainingCenter,
@@ -202,6 +212,8 @@ router.put("/updateDatacertificate/:id", async (req, res) => {
             !registrationNo ||
             !studentName ||
             !fatherName ||
+            !motherName ||
+            !dob ||
             !course ||
             !issueDate
         ) {
@@ -233,6 +245,8 @@ router.put("/updateDatacertificate/:id", async (req, res) => {
                     registrationNo,
                     studentName,
                     fatherName,
+                    motherName,
+                    dob,
                     course,
                     duration,
                     trainingCenter,

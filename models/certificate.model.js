@@ -64,6 +64,17 @@ const certificateSchema = new mongoose.Schema({
         trim: true
     },
 
+    motherName: {
+        type: String,
+        required: true,
+        trim: true
+    },
+
+    dob: {
+        type: Date,
+        required: true
+    },
+
     course: {
         type: String,
         required: true,
