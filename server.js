@@ -28,5 +28,5 @@ app.use("/api/courses", courseRoutes);
 
 
 app.listen(5000, () => {
-    console.log("Server running on port 5000");
+    console.log("Server running on port local port 5000");
 });
