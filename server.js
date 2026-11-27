@@ -21,11 +21,11 @@ mongoose.connect("mongodb://127.0.0.1:27017/career_groups")
 
 const certificateRoutes = require("./routes/certificate.routes");
 const courseRoutes = require("./routes/course.routes");
-const loginRoutes = require("./routes/auth/login.routes");
+
 
 app.use("/api/certificate", certificateRoutes);
 app.use("/api/courses", courseRoutes);
-app.use("/api/auth", loginRoutes);
+
 
 app.listen(5000, () => {
     console.log("Server running on port 5000");
