@@ -1,6 +1,13 @@
 # careerGroupsAPI
 create api  
 
+## Render deployment
+
+- Create a Render **Web Service** for this repository.
+- Set the build command to `npm install` and the start command to `npm start`.
+- Add `MONGO_URI` in the Render service's environment settings, using your MongoDB Atlas connection string. Do not use a localhost MongoDB address on Render.
+- Render supplies `PORT` automatically. For local development, create an untracked `.env` file containing `MONGO_URI=<your-local-or-Atlas-connection-string>`.
+
 ## Courses API
 
 Course records contain the diploma card fields: `badge`, `code`, `title`,
