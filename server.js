@@ -47,7 +47,12 @@ const certificateRoutes = require("./routes/certificate.routes");
 const courseRoutes = require("./routes/course.routes");
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "50mb" }));
+app.use(express.urlencoded({
+    limit: "50mb",
+    extended: true,
+    parameterLimit: 50000
+}));
 
 
 app.use("/api/certificate", certificateRoutes);
@@ -61,46 +66,6 @@ if (!MONGODB_URI) {
     console.log("MongoDB URI is missing. Check .env file");
     process.exit(1);
 }
-
-// Test POST API
-app.post("/api/test", async (req, res) => {
-    try {
-        const { name, email } = req.body;
-
-        if (!name || !email) {
-            return res.status(400).json({
-                success: false,
-                message: "Name and email are required"
-            });
-        }
-
-        res.status(200).json({
-            success: true,
-            message: "POST API working successfully",
-            data: {
-                name,
-                email
-            },
-            database: mongoose.connection.name
-        });
-
-    } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
-});
-
-// GET API
-app.get("/", (req, res) => {
-    res.json({
-        success: true,
-        message: "Career Groups API Running",
-        database: mongoose.connection.name
-    });
-});
-
 
 
 // Start Server After MongoDB Connection
