@@ -63,8 +63,15 @@ app.use("/api/courses", courseRoutes);
 const MONGODB_URI = process.env.MONGODB_URI;
 
 if (!MONGODB_URI) {
-    console.log("MongoDB URI is missing. Check .env file");
-    process.exit(1);
+    console.error("MONGODB_URI is missing");
+} else {
+    mongoose.connect(MONGODB_URI)
+        .then(() => {
+            console.log("MongoDB Connected Successfully");
+        })
+        .catch((error) => {
+            console.error("MongoDB Connection Error:", error.message);
+        });
 }
 
 
