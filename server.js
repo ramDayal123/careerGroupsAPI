@@ -6,6 +6,7 @@ const cors = require("cors");
 const app = express();
 const certificateRoutes = require("./routes/certificate.routes");
 const courseRoutes = require("./routes/course.routes");
+const studentDetailsRoutes = require("./routes/student-details.routes");
 
 const registerRouter = require("./routes/register.router");
 const loginRouter = require("./routes/login.router");
@@ -26,7 +27,7 @@ app.use("/api/admin", loginRouter);
 
 app.use("/api/certificate", certificateRoutes);
 app.use("/api/courses", courseRoutes);
-
+app.use("/api/student", studentDetailsRoutes);
 
 // MongoDB Connection
 const MONGODB_URI = process.env.MONGODB_URI;
