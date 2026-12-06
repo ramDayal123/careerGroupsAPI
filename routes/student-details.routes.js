@@ -186,7 +186,7 @@ router.get("/searchStudent", async (req, res) => {
 
     const search = req.query.search || "";
 
-    const students = await Student.find({
+    const students = await studentDetailsModel.find({
 
       $or: [
         { registrationNo: { $regex: search, $options: "i" } },
@@ -228,7 +228,7 @@ router.put("/updateStudent/:id", async (req, res) => {
     const updateData = { ...req.body };
     delete updateData.registrationNo;
 
-    const student = await Student.findByIdAndUpdate(
+    const student = await studentDetailsModel.findByIdAndUpdate(
       req.params.id,
       updateData,
       {
@@ -266,29 +266,45 @@ router.put("/updateStudent/:id", async (req, res) => {
 // DELETE STUDENT API
 // =================================
 
+
 router.delete("/deleteStudent/:id", async (req, res) => {
 
   try {
 
-    const student = await Student.findByIdAndDelete(
-      req.params.id
-    );
+    const { id } = req.params;
 
-    if (!student) {
+    console.log("DELETE STUDENT ID:", id);
+
+    // Validate MongoDB ID
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid student ID"
+      });
+    }
+
+    // Delete student
+    const deletedStudent =
+      await studentDetailsModel.findByIdAndDelete(id);
+
+    if (!deletedStudent) {
       return res.status(404).json({
         success: false,
         message: "Student not found"
       });
     }
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
-      message: "Student deleted successfully"
+      message: "Student deleted successfully",
+      data: deletedStudent
     });
 
   } catch (error) {
 
-    res.status(500).json({
+    console.error("DELETE STUDENT ERROR:", error);
+
+    return res.status(500).json({
       success: false,
       message: error.message
     });
@@ -296,5 +312,6 @@ router.delete("/deleteStudent/:id", async (req, res) => {
   }
 
 });
+
 
 module.exports = router;
