@@ -1,8 +1,13 @@
 
+// const express = require("express");
+// const router = express.Router();
+
+// // const Student = require("../models/student.model");
+// const studentDetailsModel = require("../models/student-details.model");
 const express = require("express");
 const router = express.Router();
+const mongoose = require("mongoose");
 
-// const Student = require("../models/student.model");
 const studentDetailsModel = require("../models/student-details.model");
 
 // =================================
@@ -268,13 +273,9 @@ router.put("/updateStudent/:id", async (req, res) => {
 
 
 router.delete("/deleteStudent/:id", async (req, res) => {
-
   try {
-
     const { id } = req.params;
-
     console.log("DELETE STUDENT ID:", id);
-
     // Validate MongoDB ID
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({
