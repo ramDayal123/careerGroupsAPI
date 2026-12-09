@@ -7,9 +7,10 @@ const app = express();
 const certificateRoutes = require("./routes/certificate.routes");
 const courseRoutes = require("./routes/course.routes");
 const studentDetailsRoutes = require("./routes/student-details.routes");
-
+const galleryRoutes = require("./routes/gallery.routes");
 const registerRouter = require("./routes/register.router");
 const loginRouter = require("./routes/login.router");
+
 
 app.use(cors());
 app.use(express.json({ limit: "50mb" }));
@@ -28,6 +29,8 @@ app.use("/api/admin", loginRouter);
 app.use("/api/certificate", certificateRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/student", studentDetailsRoutes);
+app.use("/api/gallery", galleryRoutes);
+
 
 // MongoDB Connection
 const MONGODB_URI = process.env.MONGODB_URI;
