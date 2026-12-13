@@ -33,3 +33,30 @@ Example request body:
   "detail": "Check eligibility"
 }
 ```
+
+## Testimonials API
+
+Testimonials contain the learner card fields: `name`, `course`, `quote`,
+`image`, `rating` (1-5), `isVerified`, and `isActive`. The image should be a
+URL or other image reference. `rating` defaults to 5, `isVerified` to `false`,
+and `isActive` to `true`.
+
+- `GET /api/testimonials` — list testimonials
+- `GET /api/testimonials/:id` — get a testimonial
+- `POST /api/testimonials` — create a testimonial
+- `PUT /api/testimonials/:id` — update provided fields
+- `DELETE /api/testimonials/:id` — delete a testimonial
+
+Example request body:
+
+```json
+{
+  "name": "Priya Sharma",
+  "course": "Basic Computer Learner",
+  "quote": "The step-by-step approach made learning computer basics feel much more manageable. I could practise each topic as I learned it.",
+  "image": "https://example.com/images/priya-sharma.jpg",
+  "rating": 5,
+  "isVerified": true,
+  "isActive": true
+}
+```

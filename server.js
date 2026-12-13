@@ -8,6 +8,7 @@ const certificateRoutes = require("./routes/certificate.routes");
 const courseRoutes = require("./routes/course.routes");
 const studentDetailsRoutes = require("./routes/student-details.routes");
 const galleryRoutes = require("./routes/gallery.routes");
+const testimonialRoutes = require("./routes/testimonial.routes");
 const registerRouter = require("./routes/register.router");
 const loginRouter = require("./routes/login.router");
 
@@ -30,6 +31,7 @@ app.use("/api/certificate", certificateRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/student", studentDetailsRoutes);
 app.use("/api/gallery", galleryRoutes);
+app.use("/api/testimonials", testimonialRoutes);
 
 
 // MongoDB Connection
