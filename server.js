@@ -60,6 +60,21 @@ if (!MONGODB_URI) {
 }
 
 
+
+const cookieParser = require('cookie-parser');
+
+app.use(express.json());
+app.use(cookieParser());
+
+app.use(cors({
+  origin: [
+    'https://careergroups.in',
+    'https://admin.careergroups.in'
+  ],
+  credentials: true
+}));
+
+
 // Start Server After MongoDB Connection
 async function startServer() {
     try {
