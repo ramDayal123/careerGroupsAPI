@@ -8,6 +8,12 @@ create api
 - Add `MONGO_URI` in the Render service's environment settings, using your MongoDB Atlas connection string. Do not use a localhost MongoDB address on Render.
 - Render supplies `PORT` automatically. For local development, create an untracked `.env` file containing `MONGO_URI=<your-local-or-Atlas-connection-string>`.
 
+## Admin login
+
+`POST /api/admin/login` sets an `adminToken` HTTP-only cookie after successful login. Configure `JWT_SECRET` as a strong, private signing secret in the deployment environment. The token and cookie expire after one day.
+
+The API allows credentialed browser requests from `https://careergroups.in` and its subdomains. Add any other trusted frontend origins as a comma-separated `CORS_ORIGINS` value. Browser clients must send requests with credentials enabled (for example, `credentials: "include"`).
+
 ## Courses API
 
 Course records contain the diploma card fields: `badge`, `code`, `title`,

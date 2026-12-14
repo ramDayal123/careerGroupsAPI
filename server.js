@@ -12,8 +12,18 @@ const testimonialRoutes = require("./routes/testimonial.routes");
 const registerRouter = require("./routes/register.router");
 const loginRouter = require("./routes/login.router");
 
+const additionalCorsOrigins = (process.env.CORS_ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
 
-app.use(cors());
+app.use(cors({
+    origin: (origin, callback) => {
+        const isCareerGroupsOrigin = /^https:\/\/([a-z0-9-]+\.)*careergroups\.in$/i.test(origin || "");
+        callback(null, !origin || isCareerGroupsOrigin || additionalCorsOrigins.includes(origin));
+    },
+    credentials: true
+}));
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({
     limit: "50mb",

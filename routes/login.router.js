@@ -3,6 +3,7 @@ const express = require("express");
 const router = express.Router();
 
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 const Admin = require("../models/register.model");
 
 // ADMIN LOGIN API
@@ -52,6 +53,29 @@ router.post("/login", async (req, res) => {
     }
 
     // Login successful
+    if (!process.env.JWT_SECRET) {
+      console.error("JWT_SECRET is missing");
+      return res.status(500).json({
+        success: false,
+        message: "Admin authentication is not configured"
+      });
+    }
+
+    const token = jwt.sign(
+      { admin: true },
+      process.env.JWT_SECRET,
+      { subject: adminData._id.toString(), expiresIn: "1d" }
+    );
+
+    res.cookie("adminToken", token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      domain: ".careergroups.in",
+      path: "/",
+      maxAge: 24 * 60 * 60 * 1000
+    });
+
     return res.status(200).json({
       success: true,
       message: "Admin login successful",
