@@ -12,6 +12,7 @@ const galleryRoutes = require("./routes/gallery.routes");
 const testimonialRoutes = require("./routes/testimonial.routes");
 const registerRouter = require("./routes/register.router");
 const loginRouter = require("./routes/login.router");
+
 const authRouter = require("./routes/auth.routes");
 
 
@@ -24,12 +25,14 @@ const additionalCorsOrigins = (process.env.CORS_ORIGINS || "")
 
 app.use(cors({
   origin: [
-    "https://careergroups.in",
-    "https://admin.careergroups.in"
+    'https://careergroups.in',
+    'https://www.careergroups.in',
+    'https://admin.careergroups.in'
   ],
-  credentials: true
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
-
 
 
 
@@ -48,6 +51,7 @@ app.use(cookieParser());
 // API Routes
 app.use("/api/admin", registerRouter);
 app.use("/api/admin", loginRouter);
+
 app.use("/api/admin", authRouter);
 
 
@@ -59,7 +63,7 @@ app.use("/api/testimonials", testimonialRoutes);
 
 
 // Auth routes
-app.use("/api/auth", require("./routes/auth.routes"))
+// app.use("/api/auth", require("./routes/auth.routes"))
 
 
 
