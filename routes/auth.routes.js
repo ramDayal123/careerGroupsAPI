@@ -1,17 +1,18 @@
+
 const express = require("express");
 const jwt = require("jsonwebtoken");
 
 const router = express.Router();
 
-// VERIFY ADMIN LOGIN
-router.get('/verify', (req, res) => {
+// VERIFY ADMIN LOGIN - POST
+router.post("/verify", (req, res) => {
   try {
     const token = req.cookies?.adminToken;
 
     if (!token) {
       return res.status(401).json({
         success: false,
-        message: 'Admin not authenticated'
+        message: "Admin token not found"
       });
     }
 
@@ -23,19 +24,20 @@ router.get('/verify', (req, res) => {
     if (decoded.admin !== true) {
       return res.status(403).json({
         success: false,
-        message: 'Admin access denied'
+        message: "Admin access denied"
       });
     }
 
     return res.status(200).json({
       success: true,
-      message: 'Admin authenticated'
+      message: "Admin authenticated",
+      admin: decoded
     });
 
   } catch (error) {
     return res.status(401).json({
       success: false,
-      message: 'Invalid or expired session'
+      message: error.message
     });
   }
 });
