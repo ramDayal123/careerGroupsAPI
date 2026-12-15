@@ -4,27 +4,38 @@ const jwt = require("jsonwebtoken");
 
 const router = express.Router();
 
-// VERIFY ADMIN LOGIN - POST
-router.post("/verify", (req, res) => {
+// VERIFY ADMIN LOGIN
+router.get("/verify", (req, res) => {
   try {
     const token = req.cookies?.adminToken;
 
+    // Check cookie
     if (!token) {
       return res.status(401).json({
         success: false,
-        message: "Admin token not found"
+        step: "COOKIE",
+        message: "adminToken cookie not found"
       });
     }
 
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET
-    );
+    // Check JWT secret
+    if (!process.env.JWT_SECRET) {
+      return res.status(500).json({
+        success: false,
+        step: "JWT_SECRET",
+        message: "JWT_SECRET is missing"
+      });
+    }
+
+    // Verify token
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     if (decoded.admin !== true) {
       return res.status(403).json({
         success: false,
-        message: "Admin access denied"
+        step: "ADMIN",
+        message: "Admin access denied",
+        decodedAdmin: decoded.admin
       });
     }
 
@@ -37,6 +48,7 @@ router.post("/verify", (req, res) => {
   } catch (error) {
     return res.status(401).json({
       success: false,
+      step: "JWT",
       message: error.message
     });
   }
