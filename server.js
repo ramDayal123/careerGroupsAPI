@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const cookieParser = require("cookie-parser");
 const app = express();
 const certificateRoutes = require("./routes/certificate.routes");
 const courseRoutes = require("./routes/course.routes");
@@ -11,6 +12,7 @@ const galleryRoutes = require("./routes/gallery.routes");
 const testimonialRoutes = require("./routes/testimonial.routes");
 const registerRouter = require("./routes/register.router");
 const loginRouter = require("./routes/login.router");
+const authRouter = require("./routes/auth.routes");
 
 const additionalCorsOrigins = (process.env.CORS_ORIGINS || "")
     .split(",")
@@ -30,11 +32,13 @@ app.use(express.urlencoded({
     extended: true,
     parameterLimit: 50000
 }));
+app.use(cookieParser());
 
 
 // API Routes
 app.use("/api/admin", registerRouter);
 app.use("/api/admin", loginRouter);
+app.use("/api/admin", authRouter);
 
 
 app.use("/api/certificate", certificateRoutes);
@@ -59,20 +63,6 @@ if (!MONGODB_URI) {
         });
 }
 
-
-
-const cookieParser = require('cookie-parser');
-
-app.use(express.json());
-app.use(cookieParser());
-
-app.use(cors({
-  origin: [
-    'https://careergroups.in',
-    'https://admin.careergroups.in'
-  ],
-  credentials: true
-}));
 
 
 // Start Server After MongoDB Connection

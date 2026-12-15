@@ -1,3 +1,8 @@
+const express = require("express");
+const jwt = require("jsonwebtoken");
+
+const router = express.Router();
+
 // VERIFY ADMIN LOGIN
 router.get('/verify', (req, res) => {
   try {
@@ -34,3 +39,5 @@ router.get('/verify', (req, res) => {
     });
   }
 });
+
+module.exports = router;

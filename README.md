@@ -12,7 +12,7 @@ create api
 
 `POST /api/admin/login` sets an `adminToken` HTTP-only cookie after successful login. Configure `JWT_SECRET` as a strong, private signing secret in the deployment environment. The token and cookie expire after one day.
 
-The API allows credentialed browser requests from `https://careergroups.in` and its subdomains. Add any other trusted frontend origins as a comma-separated `CORS_ORIGINS` value. Browser clients must send requests with credentials enabled (for example, `credentials: "include"`).
+`GET /api/admin/verify` checks that cookie and returns whether the admin session is valid. The API allows credentialed browser requests from `https://careergroups.in` and its subdomains. Add any other trusted frontend origins as a comma-separated `CORS_ORIGINS` value. Browser clients must send both login and verification requests with credentials enabled (for example, `credentials: "include"`).
 
 ## Courses API
 
