@@ -1,55 +1,60 @@
 
 const express = require("express");
 const jwt = require("jsonwebtoken");
+const Admin = require("../models/register.model");
 
 const router = express.Router();
 
 // VERIFY ADMIN LOGIN
-router.get("/verify", (req, res) => {
+router.get("/verify", async (req, res) => {
   try {
     const token = req.cookies?.adminToken;
 
-    // Check cookie
     if (!token) {
       return res.status(401).json({
         success: false,
-        step: "COOKIE",
-        message: "adminToken cookie not found"
+        message: "Admin login required"
       });
     }
 
-    // Check JWT secret
     if (!process.env.JWT_SECRET) {
       return res.status(500).json({
         success: false,
-        step: "JWT_SECRET",
         message: "JWT_SECRET is missing"
       });
     }
 
-    // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET
+    );
 
-    if (decoded.admin !== true) {
+    if (decoded.admin !== true || !decoded.sub) {
       return res.status(403).json({
         success: false,
-        step: "ADMIN",
-        message: "Admin access denied",
-        decodedAdmin: decoded.admin
+        message: "Admin access denied"
+      });
+    }
+
+    // Verify admin still exists and is active
+    const admin = await Admin.findById(decoded.sub);
+
+    if (!admin || admin.admin !== true) {
+      return res.status(401).json({
+        success: false,
+        message: "Admin account not found"
       });
     }
 
     return res.status(200).json({
       success: true,
-      message: "Admin authenticated",
-      admin: decoded
+      message: "Admin authenticated"
     });
 
   } catch (error) {
     return res.status(401).json({
       success: false,
-      step: "JWT",
-      message: error.message
+      message: "Invalid or expired token"
     });
   }
 });

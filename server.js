@@ -11,8 +11,8 @@ const studentDetailsRoutes = require("./routes/student-details.routes");
 const galleryRoutes = require("./routes/gallery.routes");
 const testimonialRoutes = require("./routes/testimonial.routes");
 const registerRouter = require("./routes/register.router");
-const loginRouter = require("./routes/login.router");
 
+const loginRouter = require("./routes/login.router");
 const authRouter = require("./routes/auth.routes");
 
 
@@ -22,6 +22,10 @@ const additionalCorsOrigins = (process.env.CORS_ORIGINS || "")
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean);
+
+
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 app.use(cors({
   origin: [
@@ -45,13 +49,13 @@ app.use(express.urlencoded({
 }));
 
 
-app.use(cookieParser());
+
 
 
 // API Routes
 app.use("/api/admin", registerRouter);
-app.use("/api/admin", loginRouter);
 
+app.use("/api/admin", loginRouter);
 app.use("/api/admin", authRouter);
 
 
