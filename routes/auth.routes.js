@@ -29,17 +29,12 @@ router.get("/verify", async (req, res) => {
       process.env.JWT_SECRET
     );
 
-    if (decoded.admin !== true || !decoded.sub) {
-      return res.status(403).json({
-        success: false,
-        message: "Admin access denied"
-      });
-    }
+    // Verify admin using email
+    const admin = await Admin.findOne({
+      email: decoded.email
+    });
 
-    // Verify admin still exists and is active
-    const admin = await Admin.findById(decoded.sub);
-
-    if (!admin || admin.admin !== true) {
+    if (!admin) {
       return res.status(401).json({
         success: false,
         message: "Admin account not found"
