@@ -89,6 +89,7 @@ router.post("/addStudent", async (req, res) => {
       address,
       city,
       state,
+      district,
       pincode,
       qualification,
       course,
