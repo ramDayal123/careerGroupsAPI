@@ -71,6 +71,10 @@ const studentSchema = new mongoose.Schema(
       type: String,
       trim: true
     },
+    district: {
+      type: String,
+      trim: true
+    },
 
     pincode: {
       type: String,
