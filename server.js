@@ -11,9 +11,10 @@ const studentDetailsRoutes = require("./routes/student-details.routes");
 const galleryRoutes = require("./routes/gallery.routes");
 const testimonialRoutes = require("./routes/testimonial.routes");
 const registerRouter = require("./routes/register.router");
-
 const loginRouter = require("./routes/login.router");
 const authRouter = require("./routes/auth.routes");
+const enquiryRoutes = require('./routes/enquiry.routes');
+const applicantRoutes = require('./routes/applicant.routes');
 
 
 
@@ -54,11 +55,10 @@ app.use(express.urlencoded({
 
 // API Routes
 app.use("/api/admin", registerRouter);
-
 app.use("/api/admin", loginRouter);
 app.use("/api/admin", authRouter);
-
-
+app.use('/api/enquiry', enquiryRoutes);
+app.use('/api/applicant', applicantRoutes);
 app.use("/api/certificate", certificateRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/student", studentDetailsRoutes);
