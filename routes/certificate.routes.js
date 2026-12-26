@@ -75,7 +75,8 @@ router.post("/addDatacertificate", async (req, res) => {
             issueDate,
             photo,
             modules,
-            exams
+            exams,
+            status
         } = req.body;
 
         // Required validation
@@ -122,7 +123,8 @@ router.post("/addDatacertificate", async (req, res) => {
             issueDate,
             photo,
             modules,
-            exams
+            exams,
+            status
         });
 
         const savedCertificate = await newCertificate.save();
@@ -203,7 +205,8 @@ router.put("/updateDatacertificate/:id", async (req, res) => {
             issueDate,
             photo,
             modules,
-            exams
+            exams,
+            status
         } = req.body;
 
         // Required validation
@@ -254,7 +257,8 @@ router.put("/updateDatacertificate/:id", async (req, res) => {
                     issueDate,
                     photo,
                     modules,
-                    exams
+                    exams,
+                    status
                 }
             },
             {

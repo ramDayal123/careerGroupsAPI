@@ -100,6 +100,12 @@ const certificateSchema = new mongoose.Schema({
         type: Date,
         required: true
     },
+   status: {
+    type: String,
+    enum: ['Verified', 'Completed', 'Pending'],
+    default: 'Pending',
+    trim: true
+    },
 
     photo: {
         type: String,
