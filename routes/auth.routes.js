@@ -2,7 +2,8 @@
 const express = require('express');
 const router = express.Router();
 
-const adminAuth = require('../middleware/admin-auth');
+
+const adminAuth = require('../middleware/admin-auth')
 
 // ==============================
 // VERIFY ADMIN

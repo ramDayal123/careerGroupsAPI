@@ -12,16 +12,13 @@ const galleryRoutes = require("./routes/gallery.routes");
 const testimonialRoutes = require("./routes/testimonial.routes");
 const registerRouter = require("./routes/register.router");
 const loginRouter = require("./routes/login.router");
-const authRouter = require("./routes/auth.routes");
 const enquiryRoutes = require('./routes/enquiry.routes');
 const applicantRoutes = require('./routes/applicant.routes');
-
 const aboutRoutes = require('./routes/about.routes');
 
+// Auth routes
 
-
-
-
+const authRouter = require("./routes/auth.routes");
 
 const additionalCorsOrigins = (process.env.CORS_ORIGINS || "")
     .split(",")
@@ -60,7 +57,13 @@ app.use(express.urlencoded({
 // API Routes
 app.use("/api/admin", registerRouter);
 app.use("/api/admin", loginRouter);
+
+// Auth routes
 app.use("/api/admin", authRouter);
+
+
+
+
 app.use('/api/enquiry', enquiryRoutes);
 app.use('/api/applicant', applicantRoutes);
 app.use("/api/certificate", certificateRoutes);
@@ -70,8 +73,8 @@ app.use("/api/gallery", galleryRoutes);
 app.use("/api/testimonials", testimonialRoutes);
 
 app.use('/api/about', aboutRoutes);
-// Auth routes
-app.use("/api/auth", require("./routes/auth.routes"))
+
+
 
 
 
