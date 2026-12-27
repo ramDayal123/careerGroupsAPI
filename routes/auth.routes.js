@@ -1,57 +1,48 @@
 
-const express = require("express");
-const jwt = require("jsonwebtoken");
-const Admin = require("../models/register.model");
-
+const express = require('express');
 const router = express.Router();
 
-// VERIFY ADMIN LOGIN
-router.get("/verify", async (req, res) => {
-  try {
-    const token = req.cookies?.adminToken;
+const adminAuth = require('../middleware/admin-auth');
 
-    if (!token) {
-      return res.status(401).json({
-        success: false,
-        message: "Admin login required"
-      });
-    }
+// ==============================
+// VERIFY ADMIN
+// ==============================
 
-    if (!process.env.JWT_SECRET) {
-      return res.status(500).json({
-        success: false,
-        message: "JWT_SECRET is missing"
-      });
-    }
+router.get('/admin/verify', adminAuth, (req, res) => {
 
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET
-    );
+  return res.status(200).json({
 
-    // Verify admin using email
-    const admin = await Admin.findOne({
-      email: decoded.email
-    });
+    success: true,
+    message: 'Admin authenticated'
 
-    if (!admin) {
-      return res.status(401).json({
-        success: false,
-        message: "Admin account not found"
-      });
-    }
+  });
 
-    return res.status(200).json({
-      success: true,
-      message: "Admin authenticated"
-    });
+});
 
-  } catch (error) {
-    return res.status(401).json({
-      success: false,
-      message: "Invalid or expired token"
-    });
-  }
+
+// ==============================
+// ADMIN LOGOUT
+// ==============================
+
+router.post('/admin/logout', (req, res) => {
+
+  res.clearCookie('adminToken', {
+
+    httpOnly: true,
+    secure: true,
+    sameSite: 'lax',
+    domain: '.careergroups.in',
+    path: '/'
+
+  });
+
+  return res.status(200).json({
+
+    success: true,
+    message: 'Logout successful'
+
+  });
+
 });
 
 module.exports = router;

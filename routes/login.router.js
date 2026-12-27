@@ -79,11 +79,11 @@ router.post("/login", async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Admin login successful",
-      data: {
-        id: adminData._id,
-        emailid: adminData.emailid,
-        admin: adminData.admin
-      }
+      // data: {
+      //   id: adminData._id,
+      //   emailid: adminData.emailid,
+      //   admin: adminData.admin
+      // }
     });
 
   } catch (error) {

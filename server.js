@@ -19,6 +19,10 @@ const applicantRoutes = require('./routes/applicant.routes');
 const aboutRoutes = require('./routes/about.routes');
 
 
+
+
+
+
 const additionalCorsOrigins = (process.env.CORS_ORIGINS || "")
     .split(",")
     .map((origin) => origin.trim())
@@ -67,7 +71,7 @@ app.use("/api/testimonials", testimonialRoutes);
 
 app.use('/api/about', aboutRoutes);
 // Auth routes
-// app.use("/api/auth", require("./routes/auth.routes"))
+app.use("/api/auth", require("./routes/auth.routes"))
 
 
 
