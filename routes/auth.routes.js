@@ -9,12 +9,24 @@ const adminAuth = require('../middleware/admin-auth')
 // VERIFY ADMIN
 // ==============================
 
-router.get('/admin/verify', adminAuth, (req, res) => {
+router.post('/admin/verify', adminAuth, (req, res) => {
+debugger
+console.log('========== ADMIN VERIFY API ==========');
+
+  console.log('Request URL:', req.originalUrl);
+  console.log('Request Method:', req.method);
+
+  console.log('Admin Data:', req.admin);
+
+  console.log('Admin Token:', req.cookies?.adminToken ? 'Token Found' : 'Token Not Found');
+
+  console.log('Admin Verify: SUCCESS');
 
   return res.status(200).json({
 
     success: true,
-    message: 'Admin authenticated'
+    message: 'Admin authenticated',
+    admin: req.admin
 
   });
 

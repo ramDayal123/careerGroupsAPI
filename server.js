@@ -33,7 +33,8 @@ app.use(cors({
   origin: [
     'https://careergroups.in',
     'https://www.careergroups.in',
-    'https://admin.careergroups.in'
+    'https://admin.careergroups.in',
+    'http://localhost:4200'
   ],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
